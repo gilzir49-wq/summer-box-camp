@@ -812,7 +812,7 @@ function rotIndex(len){
 }
 function renderGreet(){
   const el=document.getElementById("greetBanner"); if(!el) return;
-  const dt=demo?isoToDate(demoDate):new Date(); const dow=dt.getDay();
+  const dt=demo?new Date(demoDate+"T12:00:00"):new Date(); const dow=dt.getDay();
   let g1,pool,tag;
   if(dow===5||dow===6){ g1="🕯️ שבת שלום לכולם — מנוחה טובה! 🦌"; pool=SHABBAT_TIPS; tag="טיפ לספורטאי/ת"; }
   else if(dow===0){ g1="☀️ שבוע טוב! מוכנים לשבוע המטורף של המחנה? 🔥"; pool=MOTIVATION; tag="המשפט של היום"; }
