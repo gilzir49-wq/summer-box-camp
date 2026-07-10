@@ -257,6 +257,7 @@ footer b{color:var(--gold)}
 
 <!-- ===== מצב חי ===== -->
 <div id="liveSection">
+  <div id="greetBanner"></div>
   <div id="hero"></div>
 
   <div class="actions">
@@ -769,7 +770,59 @@ function resetSchedule(){
 }
 
 /* ---- init ---- */
-function renderAll(){ renderClock(); renderHero(); renderSchedule(); }
+/* ---- באנר ברכה + מוטיבציה (משפט אחר בכל כניסה) ---- */
+const MOTIVATION=[
+  "🔥 כל חזרה מקרבת אותך למי שאתה רוצה להיות.",
+  "💪 הכוח האמיתי הוא לא לוותר גם כשקשה.",
+  "🦌 קשה זה לא רע — קשה זה מתחזק.",
+  "⭐ תתחרו רק מול עצמכם של אתמול.",
+  "🚀 הצעד הכי חשוב הוא זה שאתם עושים עכשיו.",
+  "🤝 קבוצה חזקה = כל אחד עוזר לשני.",
+  "😤 גם כשבא לוותר — עוד חזרה אחת. שם קורה הקסם.",
+  "🎯 משמעת היום = גאווה מחר.",
+  "🌱 כל אלוף היה פעם מתחיל שלא ויתר.",
+  "🛡️ אתם חזקים יותר ממה שאתם חושבים.",
+  "🏆 לא הכי מוכשר מנצח — הכי מתמיד.",
+  "🧠 גם הראש שריר — תאמינו בעצמכם.",
+  "🔁 נפילה זה לא הסוף — זה חלק מהעלייה.",
+  "😊 חיוך + מאמץ = יום מנצח.",
+  "⚡ תנו הכל — אין דבר כזה 'סתם אימון'.",
+  "🫶 כבוד למאמנים, לחברים, ולעצמכם.",
+  "🥇 ההצלחה אוהבת את מי שמגיע מוכן.",
+  "🌟 היו הסיבה שמישהו לידכם לא ויתר היום.",
+  "🙌 מגיעים, מתאמנים, מתגברים — ונהנים!",
+  "🔥 עוד חזרה אחת. תמיד יש עוד אחת."
+];
+const SHABBAT_TIPS=[
+  "😴 שינה = כוח. 8–9 שעות שינה, והגוף בונה שריר בזמן שאתם ישנים!",
+  "💧 שתו הרבה מים לאורך היום — גוף מיובש מתעייף מהר.",
+  "🍳 אל תדלגו על ארוחת בוקר — היא הדלק לכל היום.",
+  "🥦 צלחת צבעונית = גוף חזק. תוסיפו ירקות ופירות.",
+  "📵 שעה לפני השינה בלי מסכים — נרדמים טוב ומתעוררים רעננים.",
+  "🍗 חלבון אחרי אימון (ביצה/עוף/יוגורט) עוזר לשרירים להתאושש.",
+  "🛌 מנוחה היא חלק מהאימון — גוף שנח נהיה חזק יותר.",
+  "🍬 פחות ממתקים ומשקאות מתוקים — יותר אנרגיה יציבה.",
+  "🌙 שינה באותה שעה בכל לילה עוזרת לגוף להתחזק.",
+  "🥤 אחרי מאמץ — לשתות ולאכול משהו מזין תוך שעה."
+];
+let _rotIdx=null;
+function rotIndex(len){
+  if(_rotIdx===null){ let c=0; try{c=parseInt(localStorage.getItem("bux_rot")||"0",10)||0;}catch(e){} _rotIdx=c; try{localStorage.setItem("bux_rot",String(c+1));}catch(e){} }
+  return ((_rotIdx%len)+len)%len;
+}
+function renderGreet(){
+  const el=document.getElementById("greetBanner"); if(!el) return;
+  const dt=demo?isoToDate(demoDate):new Date(); const dow=dt.getDay();
+  let g1,pool,tag;
+  if(dow===5||dow===6){ g1="🕯️ שבת שלום לכולם — מנוחה טובה! 🦌"; pool=SHABBAT_TIPS; tag="טיפ לספורטאי/ת"; }
+  else if(dow===0){ g1="☀️ שבוע טוב! מוכנים לשבוע המטורף של המחנה? 🔥"; pool=MOTIVATION; tag="המשפט של היום"; }
+  else { g1="🦌 בוקר טוב, ספורטאים! קדימה לאקשן 💪"; pool=MOTIVATION; tag="המשפט של היום"; }
+  const s=pool[rotIndex(pool.length)];
+  el.innerHTML=`<div style="border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,#1d3026,#14241a);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px">
+    <div style="font-size:17px;font-weight:900;line-height:1.35">${g1}</div>
+    <div style="font-size:14px;color:#dceae0;margin-top:5px"><b style="color:var(--gold)">${tag}:</b> ${s}</div></div>`;
+}
+function renderAll(){ renderGreet(); renderClock(); renderHero(); renderSchedule(); }
 function init(){
   document.getElementById("campName").innerHTML=CAMP.name;
   document.getElementById("campSub").textContent=`${CAMP.dates} · ${CAMP.hours}`;
